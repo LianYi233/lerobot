@@ -125,8 +125,16 @@ def update_policy(
     # Use accelerator's backward method
     accelerator.backward(loss)
 
-    # Clip gradients if specified
-    if grad_clip_norm > 0:
+    # Clip gradients
+    unwrapped_policy = accelerator.unwrap_model(policy, keep_fp32_wrapper=True)
+    if hasattr(unwrapped_policy, "clip_gradients"):
+        clip_stats = unwrapped_policy.clip_gradients(accelerator=accelerator)
+        grad_norm = torch.tensor(
+            clip_stats.get("expert_grad_norm", 0.0),
+            device=accelerator.device,
+        )
+        output_dict.update({f"gradclip/{k}": v for k, v in clip_stats.items()})
+    elif grad_clip_norm > 0:
         grad_norm = accelerator.clip_grad_norm_(policy.parameters(), grad_clip_norm)
     else:
         grad_norm = torch.nn.utils.clip_grad_norm_(

@@ -1,0 +1,32 @@
+
+*** a/src/lerobot/policies/factory.py
+--- b/src/lerobot/policies/factory.py
+@@
+-from lerobot.policies.pi05.configuration_pi05 import PI05Config
++from lerobot.policies.pi05.configuration_pi05 import PI05Config
++from lerobot.policies.vla_adapter.configuration_vla_adapter import VLAAdapterConfig
+@@
+     elif name == "pi05":
+         from lerobot.policies.pi05.modeling_pi05 import PI05Policy
+         return PI05Policy
++    elif name == "vla_adapter":
++        from lerobot.policies.vla_adapter.modeling_vla_adapter import VLAAdapterPolicy
++        return VLAAdapterPolicy
+@@
+     elif policy_type == "pi05":
+         return PI05Config(**kwargs)
++    elif policy_type == "vla_adapter":
++        return VLAAdapterConfig(**kwargs)
+@@
+     elif isinstance(policy_cfg, PI05Config):
+         from lerobot.policies.pi05.processor_pi05 import make_pi05_pre_post_processors
+         processors = make_pi05_pre_post_processors(
+             config=policy_cfg,
+             dataset_stats=kwargs.get("dataset_stats"),
+         )
++    elif isinstance(policy_cfg, VLAAdapterConfig):
++        from lerobot.policies.vla_adapter.processor_vla_adapter import make_vla_adapter_pre_post_processors
++        processors = make_vla_adapter_pre_post_processors(
++            config=policy_cfg,
++            dataset_stats=kwargs.get("dataset_stats"),
++        )

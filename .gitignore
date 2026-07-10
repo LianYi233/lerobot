@@ -30,3 +30,21 @@ datasets/
 *.tar
 *.tar.gz
 *.rar
+
+# experiment outputs
+wandb/
+logs/
+runs/
+outputs/
+checkpoints/
+ckpts/
+
+# datasets / large files
+data/
+dataset/
+datasets/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bag

@@ -42,7 +42,6 @@ from lerobot.utils.constants import (
     POLICY_POSTPROCESSOR_DEFAULT_NAME,
     POLICY_PREPROCESSOR_DEFAULT_NAME,
 )
-from tests.processor.test_libero_processor import observation
 from lerobot.utils.constants import OBS_STATE
 
 # lerobot-train \
